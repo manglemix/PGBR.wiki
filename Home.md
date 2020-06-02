@@ -7,4 +7,4 @@ And is going to be submitted for a metroidvania game jam: https://itch.io/jam/me
 
 However, I (Manglemix Aurreleiata) will be developing this both as a game and a general purpose framework for developing 3D games
 
-For now this documentation will only serve to explain the systems and code of the game
+For now this documentation will only serve to explain the systems and code of the game to other developers
