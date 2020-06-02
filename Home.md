@@ -2,8 +2,7 @@ Welcome to the PGBR wiki!
 PGBR is the code name for a game that was originally started by MeglaDawnYT.
 
 It stands for Project Game: Battle Royale
+However the game right now is going to be called Proxima Nova
+And is going to be submitted for a metroidvania game jam: https://itch.io/jam/metroidvania-month-8
 
-However the game may not be a Battle Royale
-
-
-THIS IS A QUICK TEST OF THE WIKI FEATURE
+However, I (Manglemix Aurreleiata) will be developing this both as a game and a general purpose framework for developing 3D games
