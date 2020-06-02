@@ -15,11 +15,9 @@ BasePerson currently (as of 2nd June 2020) features:
 More features are to be added
 
 
-The real power of BasePerson comes when utilized with multiple other nodes for character creation
-
-One such node is PivotPoint, which allows for head rotation FPS style, while also rotating the body if the head rotates too far
-
-Besides that is the SqueezedCollider which dynamically fits itself between the feet and the head so that hitboxes always fit animations
+The real power of BasePerson comes when utilized with multiple other nodes for character creation  
+One such node is PivotPoint, which allows for head rotation FPS style, while also rotating the body if the head rotates too far  
+Besides that is the SqueezedCollider which dynamically fits itself between the feet and the head so that hitboxes always fit animations  
 Lastly is the ChickenChain, an alternative to SkeletonIK
 
 
@@ -28,61 +26,84 @@ Lastly is the ChickenChain, an alternative to SkeletonIK
 _This node extends KinematicBody_
 
 
-**Non essential Dependencies**
+### Non essential Dependencies
 
-A descendant of the BasePerson should be named Head. This node will not be rotated when BasePerson turns to a target. This node will also be rotated when user input is given, or when fully_face_target is called.
-A descendant of that Head node can also have a camera node called Camera. This node must also extend MoveableNode so that if "change_perspective" is pressed in user input, the camera will move around.
+A descendant of the BasePerson should be named Head. This node will not be rotated when BasePerson turns to a target. This node will also be rotated when user input is given, or when fully_face_target is called
+
+A descendant of that Head node can also have a camera node called Camera. This node must also extend MoveableNode so that if "change_perspective" is pressed in user input, the camera will move around
 
 
-**Essential Dependencies**
+### Essential Dependencies
 
 The root node of the scene that BasePerson is in has to extend Director
 
-**Signals**
+### Signals
 
-shoot()
+**shoot**()  
     Emitted in shoot_guns, equipped nodes which act like guns can use this to know when to shoot
 
 
-died(code: int)
+**died**(code: int)  
     Emitted if BasePerson gets killed in any way. The code sent corresponds to the Killcodes enum
 
 
-aim(target: Vector3)
+**aim**(target: Vector3)  
     Emitted in aim_guns(position: Vector3), equipped nodes can use this to aim at the same position
 
 
-jumped()
+**jumped**()  
     Emitted when the first jump is initiated. Mainly used in the Animator Script to play a jump animation
 
 
-**Setter Signals**
+### Setter Signals
+
 These signals are emitted in setter functions
-health_updated(health)
-max_health_updated(max_health)
-stamina_updated(stamina)
-max_stamina_updated(max_stamina)
+
+**health_updated**(health)
+
+**max_health_updated**(max_health)
+
+**stamina_updated**(stamina)
+
+**max_stamina_updated**(max_stamina)
+
 The above signals are mainly used by the HUD. They emit the new values for the corresponding resources
 
 
-**Enumerations**
-Killcodes
-    KILLED = 0
+### Enumerations
+
+**Killcodes**
+
+    KILLED = 0  
         Signifies when this node was killed in an expected way (eg. by a gun)
 
-    SUICIDE = 1
+    SUICIDE = 1  
         Signifies when this node was killed by this node in any way
 
-    GLITCHED = 2
+    GLITCHED = 2  
         Signifies when this node was killed in an unexpected way (eg. fell out of the map)
 
 
-The following is specifically used in move_to_vector
-
+The following is specifically used in move_to_vector  
 These signify which speed the Person should move at, as set in walk_speed, run_speed, sprint_speed
 
-Speeds
-    WALK = 0
-    RUN = 1
-    SPRINT = 2
+**Speeds**
 
+    WALK = 0  
+    RUN = 1  
+    SPRINT = 2  
+
+### Exported Variables
+
+***sprint_speed*** = 10.0
+
+***run_speed*** = 5.0
+
+***walk_speed*** = 2.5
+
+***strafe_speed*** = 3.0
+
+
+***max_health*** = 100.0 **setget** set_max_health
+
+***max_stamina*** = 3.0 **setget** set_max_stamina
