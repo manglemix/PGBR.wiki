@@ -95,15 +95,64 @@ These signify which speed the Person should move at, as set in walk_speed, run_s
 
 ### Exported Variables
 
-***sprint_speed*** = 10.0
+The following correspond to the speed at which WALK, RUN and SPRINT correspond to  
+**sprint_speed** = 10.0
 
-***run_speed*** = 5.0
+**run_speed** = 5.0
 
-***walk_speed*** = 2.5
+**walk_speed** = 2.5
 
-***strafe_speed*** = 3.0
+Strafing is different however, the following corresponds to acceleration while in the air  
+**strafe_speed** = 3.0
 
 
-***max_health*** = 100.0 **setget** set_max_health
+The following corresponds to the maximum values of certain resources  
+**max_health** = 100.0 **setget** set_max_health
 
-***max_stamina*** = 3.0 **setget** set_max_stamina
+**max_stamina** = 3.0 **setget** set_max_stamina
+
+The seconds of stamina regenerated per second  
+**stamina_regen** = 0.5
+
+The number of health points regenerated per second (health regeneration not currently implemented)  
+**health_regen** = 1.0
+
+The number of seconds that the Person must not sprint for to start regenerating stamina  
+**stamina_lag** = 2.0
+
+Used in the default implementation of _integrate_velocity to linearly interpolate linear_velocity to the movement_vector  
+**acceleration** = 6.0
+
+Used to set the interpolation speed used when this node rotates  
+**turn_speed** = 10.0
+
+The maximum height of an obstacle which this node can step over  
+**step_height** = 0.5
+
+The maximum angle (degrees) of a slope, as measured from the ground, that this node can walk over  
+The following also automatically updates max_slope_angle, which is in radians  
+**max_slope_angle_degrees** = 60.0 **setget** set_max_slope_angle_degrees
+
+The number of seconds after falling in which the Person can still jump  
+**coyote_time** = 0.4
+
+The speed in metres per second that the vertical velocity will either be set to (if falling), or increased by  
+**jump_speed** = 10.0
+
+The maximum amount of time the first jump can last for  
+**max_jump_time** = 0.5
+
+The vertical acceleration (in metres per second) during the first jump, after the initial impulse  
+**first_jump_acceleration** = 8.0
+
+The maximum amount of time the jetpack lasts, remaining time is not preserved when deactivated prematurely  
+**max_jetpack_time** = 0.5
+
+The acceleration that the jetpack applies  
+**jetpack_acceleration** = 10.0
+
+The initial speed applied by the jetpack, in metres per second  
+**jetpack_impulse** = 10.0
+
+An array of NodePaths to Nodes which are considered hands (which means items will be parented to these nodes)  
+(Array, NodePath) **hand_paths**
